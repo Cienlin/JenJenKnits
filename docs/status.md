@@ -1,4 +1,4 @@
-# 專案進度（最後更新：2026-10-22）
+# 專案進度（最後更新：2026-12-21）
 
 給下一次開工（不論哪台電腦、哪個 Claude）快速接手用。開工、收工請用 `/start-work`、`/end-work`。
 
@@ -11,6 +11,7 @@
 | 後台第一階段：SQLite、登入、編輯商品文字資料 | `openspec/changes/archive/2026-10-08-add-admin-backend` |
 | SEO：社群分享預覽、canonical、JSON-LD、sitemap、robots | `openspec/changes/archive/2026-10-08-add-seo-metadata` |
 | 品牌改名「織物製造所」、IG 串接（@jh.craft.studio） | commit `b09a10a`、`9ce2f7c` |
+| 品牌改名「Jen織小舖」（2026-12-21；前台、後台、結構化資料、規格、品牌文件；英文名 JH Craft Studio、IG、網域不變） | 本次 commit |
 | 官網改用自己的網域 `jhcraftstudio.com`（GitHub Pages、HTTPS、舊網址與 www 自動轉址） | `openspec/changes/archive/2026-10-16-use-custom-domain` |
 | 後台列表顯示「待補：」，提醒還沒填的欄位 | commit `ebbb462` |
 | SEO 網站名稱：首頁 WebSite 結構化資料（「織物製造所」／JH Craft Studio），Schema Markup Validator 0 錯誤 | `openspec/changes/archive/2026-10-16-add-site-name` |
@@ -26,10 +27,10 @@
 
 ## 進行中
 
-- **`add-breadcrumb-jsonld`**（商品頁 BreadcrumbList，2026-10-21 提案完成、尚未實作）：效益小（Google 只在桌機顯示、只有兩層「作品 → 商品」，不放分類，理由見其 `design.md` D1），成本也小；不急，可等下次要部署時一起做
+- **`add-breadcrumb-jsonld`**（商品頁 BreadcrumbList，2026-10-21 提案完成、尚未實作）：效益小（Google 只在桌機顯示、只有兩層「作品 → 商品」，不放分類，理由見其 `design.md` D1），成本也小；不急，可等下次要部署時一起做。實作時順便把站內商品連結改成結尾有 `/` 的正式網址（2026-10-27 發現：首頁、作品列表、商品頁連到 `/products/floral-coaster`，GitHub Pages 會先 301 到 `/products/floral-coaster/`，多一次轉址；要一起改 tasks 與測試）
 - `add-deployment` 延後
 
-**下次開工建議**：10-23 檢查 Google、Bing 收錄（見待辦）；寫程式就提案 `add-photo-upload`（照片上傳）
+**下次開工建議**：寫程式就提案 `add-photo-upload`（照片上傳）；不寫程式就做 ultralab 重掃（見待辦）
 
 **第三階段：部署＋CI/CD**
 - 官網先用 GitHub Pages＋自己的網域（2026-10-16 已完成）；後台仍只在本機使用
@@ -45,17 +46,17 @@
 
 ## 不用寫程式的待辦
 
-- 跟貞貞收集泡芙小花提網的尺寸、各商品的賣貨便連結，到後台補上
+- 跟貞貞收集各商品的賣貨便連結，到後台補上（泡芙小花提網尺寸 2026-10-27 已補「收合時 長寬 10 × 高 3 cm」，只有收合尺寸；之後有展開尺寸或「裝得下多寬的杯子」再補）
 - 問貞貞品牌故事與經歷（剩 5 題；材質、名字、照片、聯絡方式都已決定）：訊息（可直接貼 LINE）與寫法注意事項在 `docs/brand/about-questions.md`，回覆也記在那裡，給之後的「品牌故事」change 用
 - 用 ultralab.tw 重新掃首頁，看 AEO 分數（上次 46），特別是 2026-10-20 修的「Content type schema」「Author information」「Publication date」「標題」「描述」「品牌名稱一致性（Organization）」「聯絡方式」；結果記在這裡。內容類型若仍未通過，不為了分數加 Article 等不準確的類型（見「已討論過的決定」）
-- 幾天後到 Bing Webmaster Tools 左邊選單的「IndexNow」頁面，確認收到 2026-10-20 送出的 4 個網址（第一次回 202 是金鑰驗證中）
 - 開賣（第一件商品填上賣貨便連結）時，改常見問題第 4 題「賣場開賣前，可以私訊 Instagram 訂購」
 - 商品或購買方式改變時（例如網格托特包重新上架、開賣），改首頁描述（`_Layout.cshtml`，描述寫到泡芙小花提網、花花杯墊、一週完成、7-11 取貨）；首頁標題只有品牌與特色，不用改；作品列表的標題與描述會自動列出目前的分類
-- 約 2026-11-10（上線 2～3 週後）：看 Search Console「成效 → 查詢」大家實際搜什麼字，再決定標題要不要調整（商品叫法已在 2026-10-20 統一為「飲料提網」，見「已討論過的決定」）
+- 約 2026-11-10（上線 2～3 週後）：看 Search Console「成效 → 查詢」大家實際搜什麼字，再決定標題要不要調整；同時再看收錄（見「已討論過的決定」2026-10-27 收錄檢查）：Search Console「網頁」兩件商品頁是否已收錄、Bing URL Inspection 首頁是否已爬取、搜尋結果是否顯示網站名稱「Jen織小舖」（2026-12-21 改名，Google 要重新爬首頁才會更新）（商品叫法已在 2026-10-20 統一為「飲料提網」，見「已討論過的決定」）
 - （暫緩）網格托特包的價格、材質、尺寸、賣貨便連結：2026-10-16 先從前台下架，目前不是主力
-- 一週後（約 2026-10-23）在 Google 搜尋 `site:jhcraftstudio.com`，或看 Search Console 的「網頁」報表，確認已收錄（2026-10-16 已用「網域」類型登錄 Search Console、提交 sitemap，並對首頁與兩件商品頁要求建立索引）。順便看搜尋結果是否顯示網站名稱「織物製造所」（2026-10-16 上線，生效需幾天到幾週，Google 不保證採用）。Bing 也一起看：搜尋 `site:jhcraftstudio.com` 或在 Bing Webmaster Tools 重做 URL Inspection
 
 ## 已討論過的決定（不在 OpenSpec 裡的）
+
+- **品牌改名「Jen織小舖」**（2026-12-21，使用者決定）：取代「織物製造所」。英文名 JH Craft Studio、IG `@jh.craft.studio`、網域 `jhcraftstudio.com` 維持（已在用、收錄還在累積）。首頁直排大標題的「Jen」用中文直排的標準排法：整個轉 90 度（比較過字母直立一格一個，空隙大、較高）。網站圖示與 IG 頭貼是單一「織」字，不用改；`ig-avatar-5-vertical.png` 是舊名，已標為不適用。封存的 OpenSpec 與上面的歷史紀錄保留舊名。名字由來還沒確認，品牌故事先不寫。上線後要做：部署、IG 自介與貼文改名（文案在 `docs/brand/README.md`）、賣貨便賣場名稱
 
 - **商品頁不做頁籤**（2026-10-07）：維持「01 故事、02 可選顏色」的章節長頁。頁面長約 5.4 屏，主要是故事配圖與色卡照片造成；若之後嫌長，優先考慮「縮短內容」：故事配圖改小、色卡照片預設收起
 - **前端 skill 評估**（2026-10-07）：最推薦 impeccable（audit / polish；animate 是其中的指令）；frontend-design 已用過；design-taste-frontend、brandkit、canvas-design 目前不需要。不要同時裝多個設計 skill，規則可能衝突，也很吃 token
@@ -80,6 +81,7 @@
 - **ultralab 其他四項**（2026-10-20）：「品牌名稱一致性」是改成 OnlineStore 造成的（工具只認字面上的 Organization），改成兩個類型都列；聯絡方式先用 IG（頁尾＋ContactPoint）；「關於頁面連結」「專業度」等品牌故事；「關鍵詞強調（粗體）」不做：對排名影響很小，常見問題答案是純文字、和結構化資料共用（add-faq D4），雜誌風格也不適合到處粗體
 - **後台改版與照片上傳分兩次做**（2026-10-21）：先 `redesign-admin-ui`（只改畫面與互動），再 `add-photo-upload`。原本照片上傳要等部署，但部署一直延後；照片位置本來就能用設定（`Catalog:ProductsPath`）改，之後上 Azure 只改存放位置與提供方式
 - **GitHub Actions 自動部署的討論**（2026-10-21，暫緩）：repo 公開，Actions 免費；不需要任何密碼（IndexNow 金鑰公開、推 gh-pages 用 GITHUB_TOKEN）；沿用 gh-pages 分支（IndexNow 比對上一版與 CNAME 都靠它），雲端機器上跑同一支 `deploy-pages.sh`（要處理：`site-export/` 是新 repo、推送權限不會自動帶過去；commit 身分改 `github-actions[bot]`；部署要排隊）。Linux 分大小寫，檔名寫錯會在輸出時就失敗。觸發方式建議 B：push 自動跑測試、部署用 GitHub 網頁上的 Run workflow 按鈕（使用者收工必 push、push 不代表做完）；之後想全自動再改成 push 就部署
+- **收錄檢查**（2026-10-27）：Google Search Console「網頁」已建立索引 2（首頁、`/products/`）；兩件商品頁是「已找到 - 目前尚未建立索引」（知道網址但還沒爬，新網站常見，canonical 正確、無 noindex，10-16 已要求建立索引，不用重送）；「頁面會重新導向」3 個是 http／www 舊網址 301 到正式網址，正常、會一直列著。Bing URL Inspection 首頁仍是「Discovered but not crawled」（Bingbot 請求是 200）；Sitemaps 狀態 Success、Last crawled 2026-10-22；IndexNow 已收到 4 個網址。結論：網站沒有問題，等爬取；有幫助的是外部連結（IG 自介與貼文、賣貨便介紹欄放官網網址）
 - **主機**：台灣的「虛擬主機」（PChome 等）多為 PHP／WordPress 共用主機、年約、無法 CI/CD，不適合；網域與主機分開買
 - **官網先用 GitHub Pages，Azure 延後**（2026-10-16）：客源與 IG 還在起步，先不付主機費（Azure 約 6,000 元／年，GitHub Pages 只有網域費約 490 元／年）。上 Azure 時選 Linux：本專案是 ASP.NET Core，跨平台；Windows B1 貴約 4 倍。細節見 `openspec/changes/add-deployment/design.md`
 - **網域**（2026-10-16）：`jhcraftstudio.com` 在 Namecheap 購買，登記在個人名下（沒勾「代表公司」），有免費 Domain Privacy，DNS 用 BasicDNS。Namecheap 推銷的主機、SSL、PremiumDNS、信箱都不需要；要品牌信箱時用免費的信件轉寄。帳號安全（2026-10-21 確認）：ICANN 驗證已完成、網域自動續約已開、帳號已開兩步驟驗證

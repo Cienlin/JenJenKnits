@@ -6,8 +6,8 @@
     ViewData["Title"] = !string.IsNullOrEmpty(Model.Category) ? $"{Model.Category}｜作品"
         : types.Length > 0 ? $"作品：手鉤織{types}" : "作品";
     ViewData["Description"] = types.Length > 0
-        ? $"織物製造所的全部作品：手鉤織的{types}等日常小物，每件都可以從 {YarnPalette.Colors.Count} 色線材挑選顏色。"
-        : "織物製造所的全部作品：手鉤織的日常小物。";
+        ? $"Jen織小舖的全部作品：手鉤織的{types}等日常小物，每件都可以從 {YarnPalette.Colors.Count} 色線材挑選顏色。"
+        : "Jen織小舖的全部作品：手鉤織的日常小物。";
     // 分類篩選是 /products 的子集，canonical 指回主列表
     ViewData["Seo"] = new PageSeo { CanonicalPath = "/products" };
 }

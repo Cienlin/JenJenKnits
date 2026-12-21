@@ -78,7 +78,7 @@ public partial class SeoTests
         Assert.Equal($"{Base}/products/puff/", page.GetProperty("url").GetString());
         Assert.Equal(GraphNode(JsonLd(html), "Product").GetProperty("@id").GetString(), page.GetProperty("mainEntity").GetProperty("@id").GetString());
         Assert.Equal($"{Base}/#organization", page.GetProperty("author").GetProperty("@id").GetString());
-        Assert.Equal("織物製造所", Meta(html, "author"));
+        Assert.Equal("Jen織小舖", Meta(html, "author"));
 
         // 結構化資料的日期和頁尾顯示的一樣（台灣時間）
         Assert.Equal("2026-10-08", page.GetProperty("dateModified").GetString());
@@ -104,7 +104,7 @@ public partial class SeoTests
         Assert.Equal($"{Base}/", Canonical(home));
 
         var organization = GraphNode(JsonLd(home), "OnlineStore");
-        Assert.Equal("織物製造所", organization.GetProperty("name").GetString());
+        Assert.Equal("Jen織小舖", organization.GetProperty("name").GetString());
         Assert.Equal("JH Craft Studio", organization.GetProperty("alternateName").GetString());
         Assert.Equal("https://www.instagram.com/example/", organization.GetProperty("sameAs")[0].GetString());
         Assert.True(HasType(organization, "Organization"), "有些檢測工具只認得 Organization");
@@ -116,7 +116,7 @@ public partial class SeoTests
         Assert.Matches(">聯絡</dt><dd[^>]*><a[^>]*href=\"https://www.instagram.com/example/\"[^>]*>Instagram @example</a>", home);
 
         var website = GraphNode(JsonLd(home), "WebSite");
-        Assert.Equal("織物製造所", website.GetProperty("name").GetString());
+        Assert.Equal("Jen織小舖", website.GetProperty("name").GetString());
         Assert.Equal("JH Craft Studio", website.GetProperty("alternateName").GetString());
         Assert.Equal(Canonical(home), website.GetProperty("url").GetString());
         Assert.Equal(organization.GetProperty("@id").GetString(), website.GetProperty("publisher").GetProperty("@id").GetString());
@@ -130,9 +130,9 @@ public partial class SeoTests
         site.Seed(Product("puff"));
         var list = await site.Client().GetStringAsync("/products");
 
-        Assert.Equal("作品：手鉤織飲料提網｜織物製造所", PageTitle().Match(list).Groups[1].Value);
+        Assert.Equal("作品：手鉤織飲料提網｜Jen織小舖", PageTitle().Match(list).Groups[1].Value);
         Assert.Contains("手鉤織的飲料提網等日常小物", Meta(list, "description"));
-        Assert.Equal("織物製造所", Meta(list, "author"));
+        Assert.Equal("Jen織小舖", Meta(list, "author"));
         Assert.DoesNotContain(">更新</dt>", list); // 版型的元素帶 CSS 隔離屬性（<dt b-…>），只比對結尾
     }
 
@@ -196,7 +196,7 @@ public partial class SeoTests
         Assert.Equal($"{Base}/", page.GetProperty("url").GetString());
         Assert.Equal($"{Base}/#website", page.GetProperty("isPartOf").GetProperty("@id").GetString());
         Assert.Equal(GraphNode(JsonLd(home), "OnlineStore").GetProperty("@id").GetString(), page.GetProperty("author").GetProperty("@id").GetString());
-        Assert.Equal("織物製造所", Meta(home, "author"));
+        Assert.Equal("Jen織小舖", Meta(home, "author"));
 
         // 商品 10-08、常見問題 10-12：取最新的，頁尾顯示同一天
         Assert.Equal("2026-10-12", page.GetProperty("dateModified").GetString());
@@ -210,7 +210,7 @@ public partial class SeoTests
         var home = await site.Client().GetStringAsync("/");
 
         var title = PageTitle().Match(home).Groups[1].Value;
-        Assert.StartsWith("織物製造所 JH Craft Studio｜", title);
+        Assert.StartsWith("Jen織小舖 JH Craft Studio｜", title);
         Assert.Contains("顏色可客製", title);
         Assert.Equal(title, Meta(home, "og:title"));
 

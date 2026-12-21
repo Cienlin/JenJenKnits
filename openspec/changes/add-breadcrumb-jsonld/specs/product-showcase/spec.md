@@ -14,8 +14,8 @@
 #### Scenario: 首頁
 
 - **WHEN** 搜尋引擎讀取首頁
-- **THEN** 頁面包含品牌資料，類型同時標為組織（Organization）與網路商店（OnlineStore）：名稱「織物製造所」、別名「JH Craft Studio」、網址、標誌；已設定 Instagram 時列為品牌的社群帳號，並列為以繁體中文服務的客服聯絡窗口
-- **AND** 頁面包含網站（WebSite）資料：名稱「織物製造所」、別名「JH Craft Studio」、網址為首頁的絕對網址，並標示網站的發行者是同一個品牌
+- **THEN** 頁面包含品牌資料，類型同時標為組織（Organization）與網路商店（OnlineStore）：名稱「Jen織小舖」、別名「JH Craft Studio」、網址、標誌；已設定 Instagram 時列為品牌的社群帳號，並列為以繁體中文服務的客服聯絡窗口
+- **AND** 頁面包含網站（WebSite）資料：名稱「Jen織小舖」、別名「JH Craft Studio」、網址為首頁的絕對網址，並標示網站的發行者是同一個品牌
 - **AND** 頁面包含首頁的頁面（WebPage）資料：首頁網址、屬於上述網站、作者為品牌、更新日期與頁尾顯示的相同
 
 #### Scenario: 未設定 Instagram

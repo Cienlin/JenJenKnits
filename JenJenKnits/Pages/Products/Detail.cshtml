@@ -37,7 +37,7 @@
                     ["name"] = product.Name,
                     ["description"] = product.ShortDescription,
                     ["image"] = Model.Images.Select(Model.Site.Absolute).ToArray(),
-                    ["brand"] = new Dictionary<string, object?> { ["@type"] = "Brand", ["name"] = "織物製造所" },
+                    ["brand"] = new Dictionary<string, object?> { ["@type"] = "Brand", ["name"] = "Jen織小舖" },
                     ["category"] = product.Category,
                     ["material"] = product.Material,
                     ["offers"] = product.Price is int amount

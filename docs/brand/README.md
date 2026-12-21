@@ -2,7 +2,7 @@
 
 ## 品牌
 
-- 名稱：**織物製造所**（2026-10-06 由「貞心卉織 J&S Crafted」改名，commit `b09a10a`）
+- 名稱：**Jen織小舖**（2026-12-21 由「織物製造所」改名；更早是 2026-10-06 由「貞心卉織 J&S Crafted」改成「織物製造所」，commit `b09a10a`）。英文名、IG 帳號、網域維持 JH Craft Studio／`jh.craft.studio`／`jhcraftstudio.com`
 - Instagram：[@jh.craft.studio](https://www.instagram.com/jh.craft.studio/)（已接上網站：首頁「購買方式」與商品頁「私訊訂購／客製顏色」）
 - 視覺：編織誌風格。藏青 `#1F3C8E`、紙張 `#F4F0E8`、墨色 `#16140F`；字體 Noto Serif TC（中文）、Instrument Serif、IBM Plex Mono
 - 網站圖示：`JenJenKnits/wwwroot/images/brand-icon.svg`（藏青底、米白「織」）
@@ -19,14 +19,14 @@
 | `ig-avatar-2-paper.png` | 米白底、藏青「織」 |
 | `ig-avatar-3-ink.png` | 墨色底、米白「織」 |
 | `ig-avatar-4-seal.png` | 米白底、藏青印章（**建議**，呼應首頁印章） |
-| `ig-avatar-5-vertical.png` | 直排「織物製造所」（縮小後較難讀，適合貼文內使用） |
+| `ig-avatar-5-vertical.png` | 直排「織物製造所」（**舊名，已不適用**；縮小後較難讀，原本是貼文內使用） |
 
 使用者不要色環版本。小尺寸下單一粗體字最容易辨認。
 
 ## IG 自介（150 字以內）
 
 ```
-織物製造所 jh.craft.studio
+Jen織小舖 jh.craft.studio
 手鉤織的日常小物｜顏色可以客製
 🧶 22 色線材，挑兩色鉤成你的那一個
 💌 私訊訂購・客製配色
@@ -38,7 +38,7 @@
 ## 貼文：泡芙小花提網
 
 ```
-🌸 泡芙小花提網｜織物製造所 No.01
+🌸 泡芙小花提網｜Jen織小舖 No.01
 
 出門帶水壺，手卻總是不夠用？
 把水壺套進鉤織網裡，提著就走 🧶
@@ -59,7 +59,7 @@
 💌 私訊告訴我們兩個色號就能訂購
 （7-11 賣貨便即將開賣）
 
-#織物製造所 #泡芙小花提網 #鉤織 #手作 #手工編織
+#Jen織小舖 #泡芙小花提網 #鉤織 #手作 #手工編織
 #水壺提袋 #飲料提袋 #客製化 #鉤針編織 #crochet #handmade
 ```
 

@@ -6,7 +6,7 @@
     string Fig(int n) => $"Fig. {n:00}";
 
     // 品牌與網站的結構化資料：搜尋引擎認得這是一個品牌與它的 Instagram，
-    // 也認得網站名稱，搜尋結果就能顯示「織物製造所」而不只是網址（WebSite 只能放首頁）
+    // 也認得網站名稱，搜尋結果就能顯示「Jen織小舖」而不只是網址（WebSite 只能放首頁）
     var home = Model.Site.PageUrl("/");
     var organizationId = $"{home}#organization";
     var websiteId = $"{home}#website";
@@ -17,7 +17,7 @@
         ["@type"] = Model.Faq.Count > 0 ? new[] { "WebPage", "FAQPage" } : "WebPage",
         ["@id"] = $"{home}#webpage",
         ["url"] = home,
-        ["name"] = "織物製造所",
+        ["name"] = "Jen織小舖",
         ["isPartOf"] = new Dictionary<string, object?> { ["@id"] = websiteId },
         ["about"] = new Dictionary<string, object?> { ["@id"] = organizationId },
         ["author"] = new Dictionary<string, object?> { ["@id"] = organizationId },
@@ -43,7 +43,7 @@
                 {
                     ["@type"] = new[] { "Organization", "OnlineStore" },
                     ["@id"] = organizationId,
-                    ["name"] = "織物製造所",
+                    ["name"] = "Jen織小舖",
                     ["alternateName"] = "JH Craft Studio",
                     ["url"] = home,
                     ["logo"] = Model.Site.Absolute("/images/brand-icon.svg"),
@@ -64,7 +64,7 @@
                 {
                     ["@type"] = "WebSite",
                     ["@id"] = websiteId,
-                    ["name"] = "織物製造所",
+                    ["name"] = "Jen織小舖",
                     ["alternateName"] = "JH Craft Studio",
                     ["url"] = home,
                     ["publisher"] = new Dictionary<string, object?> { ["@id"] = organizationId },
@@ -102,7 +102,7 @@
     </div>
 
     <div class="hero-title">
-        <h1 class="vtitle" id="hero-title"><span style="--i: 0">織</span><span style="--i: 1">物</span><span style="--i: 2">製</span><span style="--i: 3">造</span><span style="--i: 4">所</span></h1>
+        <h1 class="vtitle" id="hero-title"><span style="--i: 0">Jen</span><span style="--i: 1">織</span><span style="--i: 2">小</span><span style="--i: 3">舖</span></h1>
         <span class="mono vsub" aria-hidden="true">Handmade Crochet</span>
         <span class="seal" aria-hidden="true">織</span>
     </div>

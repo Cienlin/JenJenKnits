@@ -56,7 +56,7 @@
 
 ## 已討論過的決定（不在 OpenSpec 裡的）
 
-- **品牌改名「Jen織小舖」**（2026-12-21，使用者決定）：取代「織物製造所」。英文名 JH Craft Studio、IG `@jh.craft.studio`、網域 `jhcraftstudio.com` 維持（已在用、收錄還在累積）。首頁直排大標題的「Jen」用中文直排的標準排法：整個轉 90 度（比較過字母直立一格一個，空隙大、較高）。網站圖示與 IG 頭貼是單一「織」字，不用改；`ig-avatar-5-vertical.png` 是舊名，已標為不適用。封存的 OpenSpec 與上面的歷史紀錄保留舊名。名字由來還沒確認，品牌故事先不寫。上線後要做：部署、IG 自介與貼文改名（文案在 `docs/brand/README.md`）、賣貨便賣場名稱
+- **品牌改名「Jen織小舖」**（2026-12-21，使用者決定）：取代「織物製造所」。英文名 JH Craft Studio、IG `@jh.craft.studio`、網域 `jhcraftstudio.com` 維持（已在用、收錄還在累積）。首頁直排大標題的「Jen」字母正立、一格一個（CSS `text-orientation: upright`）。先上線過轉 90 度的版本，但使用者要的是正立（我給的示意圖畫成正立，誤導了選擇），而且轉 90 度時 J 的尾巴會被開場動畫的 clip-path 切掉；檢查直排標題要在動畫跑完後截圖，不能只看關掉動畫的版本。網站圖示與 IG 頭貼是單一「織」字，不用改；`ig-avatar-5-vertical.png` 是舊名，已標為不適用。封存的 OpenSpec 與上面的歷史紀錄保留舊名。名字由來還沒確認，品牌故事先不寫。上線後要做：部署、IG 自介與貼文改名（文案在 `docs/brand/README.md`）、賣貨便賣場名稱
 
 - **商品頁不做頁籤**（2026-10-07）：維持「01 故事、02 可選顏色」的章節長頁。頁面長約 5.4 屏，主要是故事配圖與色卡照片造成；若之後嫌長，優先考慮「縮短內容」：故事配圖改小、色卡照片預設收起
 - **前端 skill 評估**（2026-10-07）：最推薦 impeccable（audit / polish；animate 是其中的指令）；frontend-design 已用過；design-taste-frontend、brandkit、canvas-design 目前不需要。不要同時裝多個設計 skill，規則可能衝突，也很吃 token

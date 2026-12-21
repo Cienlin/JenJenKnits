@@ -503,6 +503,8 @@ figcaption {
   letter-spacing: 0.04em;
   line-height: 1;
   writing-mode: vertical-rl;
+  /* 品牌名開頭的「Jen」直排時字母正立、一格一個，不轉 90 度（2026-12-21 使用者決定） */
+  text-orientation: upright;
 }
 
 .vtitle span {
